@@ -1,0 +1,15 @@
+name: ServerTour
+version: '${version}'
+main: me.ichiban.servertour.ServerTour
+api-version: '1.21'
+author: Ichiban
+description: '${description}'
+
+# the /tour command isnt in here, its registered in the code with papers command api
+permissions:
+  servertour.use:
+    description: Watch tours again with /tour and skip them.
+    default: true
+  servertour.admin:
+    description: Create and edit tours, preview them and start them for players.
+    default: op

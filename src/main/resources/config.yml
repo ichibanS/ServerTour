@@ -1,0 +1,25 @@
+# ServerTour config. Apply changes with /tour admin reload.
+# The tours are in tours.yml and the texts in messages.yml.
+# Times look like 3s, 1m or 1m30s.
+
+first-join:
+  # The tour new players get the first time they join. Leave empty for none.
+  tour: welcome
+  # Wait this long after joining before it starts (let the world load in).
+  delay: 3s
+
+camera:
+  # smooth: the camera glides along a curve (an invisible entity the player watches through).
+  # simple: the player is moved every tick. Use this if another plugin hides entities.
+  mode: smooth
+  # While the camera waits at a point it drifts forward a little, like a film camera.
+  # Blocks per second; 0 keeps it still.
+  drift: 0.25
+
+during-tour:
+  # Players can sneak twice to skip (if the tour allows skipping).
+  sneak-to-skip: true
+  # Commands players may still use during a tour. Everything else waits until it's over.
+  allowed-commands: [tour, servertour, msg, tell, w, r, reply]
+  # A bossbar with the tour's progress.
+  bossbar: true

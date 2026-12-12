@@ -1,0 +1,64 @@
+# ServerTour messages. Format: MiniMessage (https://docs.advntr.dev/minimessage/format.html)
+# <prefix> inserts the prefix. Tour messages can use <tour> (the tour's name).
+
+prefix: "<#12a8ec><bold>Tour</bold></#12a8ec> <#3d5a73>›</#3d5a73> "
+
+tour:
+  started: "<prefix><white><tour></white> <#8ea7bd>is starting.</#8ea7bd> <#12a8ec><click:run_command:/tour skip><hover:show_text:'Skip the tour'>[Skip]</hover></click>"
+  started-no-skip: "<prefix><white><tour></white> <#8ea7bd>is starting.</#8ea7bd>"
+  finished: "<prefix><#7ee08a>That's the tour!</#7ee08a> <#8ea7bd>Watch it again any time with <white>/tour</white>.</#8ea7bd>"
+  skipped: "<prefix><#8ea7bd>Tour skipped. Watch it any time with <white>/tour</white>.</#8ea7bd>"
+  stopped: "<prefix><#8ea7bd>The tour was stopped.</#8ea7bd>"
+  # above the hotbar during the tour
+  skip-hint: "<#8ea7bd>Sneak twice to skip"
+  skip-confirm: "<#12a8ec>Sneak again to skip the tour"
+  # <point> the point's title, <number>, <count>
+  bossbar: "<tour> <#8ea7bd>·</#8ea7bd> <point> <#8ea7bd>(<number>/<count>)"
+  command-blocked: "<prefix><#ff7a7a>You can use that after the tour.</#ff7a7a> <#12a8ec><click:run_command:/tour skip>[Skip tour]</click>"
+
+command:
+  help:
+    - "<prefix><white>ServerTour <#8ea7bd>v<version>"
+    - "<#8ea7bd><white>/tour</white> · watch the tour"
+    - "<#8ea7bd><white>/tour play <tour></white> · watch a specific tour"
+    - "<#8ea7bd><white>/tour skip</white> · skip the tour you're watching"
+  admin-help:
+    - "<#8ea7bd><white>/tour admin create|delete <tour></white>"
+    - "<#8ea7bd><white>/tour admin addpoint <tour></white> · add where you stand and look"
+    - "<#8ea7bd><white>/tour admin setpoint|removepoint <tour> <n></white>"
+    - "<#8ea7bd><white>/tour admin edit <tour> <n> title|subtitle|travel|stay <value></white>"
+    - "<#8ea7bd><white>/tour admin info <tour></white> · list its points"
+    - "<#8ea7bd><white>/tour admin preview <tour> [from n]</white>"
+    - "<#8ea7bd><white>/tour admin start <tour> <player></white> · <white>reset <player></white>"
+    - "<#8ea7bd><white>/tour admin reload</white>"
+  choose: "<prefix><#8ea7bd>Pick a tour:"
+  choose-entry: " <#3d5a73>·</#3d5a73> <click:run_command:/tour play <id>><hover:show_text:'Watch it'><tour></hover></click> <#8ea7bd>(<count> points)"
+  created: "<prefix><#7ee08a>Created <white><id></white>. Stand somewhere and run <white>/tour admin addpoint <id></white>."
+  deleted: "<prefix><#8ea7bd>Deleted <white><id></white>."
+  point-added: "<prefix><#7ee08a>Added point <white><number></white> to <tour>.</#7ee08a> <#8ea7bd>Edit its text in tours.yml or with /tour admin edit."
+  point-set: "<prefix><#7ee08a>Moved point <white><number></white> of <tour> to where you are."
+  point-removed: "<prefix><#8ea7bd>Removed point <white><number></white> from <tour>."
+  point-edited: "<prefix><#7ee08a>Point <white><number></white> of <tour>: <white><field></white> updated."
+  info-header: "<prefix><tour> <#8ea7bd>(<id>) · <count> points · skip: <white><skip></white> · ends at: <white><end></white>"
+  info-entry: " <#12a8ec><number>.</#12a8ec> <white><title></white> <#8ea7bd>· <at> · travel <travel>, stay <stay>"
+  started-for: "<prefix><#7ee08a>Started <tour> for <white><player></white>."
+  reset: "<prefix><#8ea7bd><white><player></white> will get the first-join tour again next time they join."
+  reloaded: "<prefix><#7ee08a>Reloaded. Tours loaded: <white><count></white>."
+
+errors:
+  unknown-tour: "<prefix><#ff7a7a>There's no tour called <white><id></white>."
+  exists: "<prefix><#ff7a7a>A tour called <white><id></white> already exists."
+  bad-id: "<prefix><#ff7a7a>Tour ids may only use a-z, 0-9, - and _."
+  no-points: "<prefix><#ff7a7a><tour> has no points yet."
+  bad-point: "<prefix><#ff7a7a><tour> has no point <white><number></white>."
+  bad-value: "<prefix><#ff7a7a>That isn't a valid <white><field></white>. Times look like 3s or 1m30s."
+  no-tour: "<prefix><#8ea7bd>There's no tour to watch right now."
+  no-replay: "<prefix><#ff7a7a><tour> can only be watched once."
+  not-in-tour: "<prefix><#ff7a7a>You aren't watching a tour."
+  no-skip: "<prefix><#ff7a7a>This tour can't be skipped."
+  already: "<prefix><#ff7a7a><white><player></white> is already watching a tour."
+  unknown-player: "<prefix><#ff7a7a><white><player></white> isn't online."
+  players-only: "<prefix><#ff7a7a>Only players can do that."
+  world-missing: "<prefix><#ff7a7a>A point of <tour> is in a world that isn't loaded."
+  # <error>
+  save-failed: "<prefix><#ff7a7a>Couldn't save tours.yml: <error>"

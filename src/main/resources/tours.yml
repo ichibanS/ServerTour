@@ -1,0 +1,65 @@
+# ServerTour tours. The quickest way to build one is in-game:
+#    /tour admin create <id>          new tour
+#    /tour admin addpoint <id>        adds where you stand, looking where you look
+#    /tour admin preview <id>         watch it
+#  then fine-tune the texts here and run /tour admin reload.
+#
+#  at:       "world, x, y, z, yaw, pitch"
+#            or relative to the world spawn: "spawn, ~0, ~12, ~-16, 0, 25"
+#            (yaw: 0 looks south, 90 west, 180 north, -90 east; pitch: 90 looks straight down)
+#  travel:   how long the camera flies from the previous point to this one (0s = cut straight to it)
+#  stay:     how long it stays here
+#  title / subtitle / text / sound: shown when the camera arrives (MiniMessage)
+#  actions:  run when the camera arrives: [console] [player] [message] [broadcast] [title] [actionbar] [sound]
+#            With reward-once: true they stop running once the player has finished the tour.
+#
+#  end-at:   where players are put afterwards: start (where they were), last (the ground under the
+#            last point, or where they were if there's no solid ground there),
+#            or a location like "world, 0.5, 64, 0.5, 0, 0"
+#  finish-actions run when someone watches to the end (once per player if reward-once is true).
+#  Placeholders in actions: {player} {tour}
+
+tours:
+
+  # An example that circles the world spawn, so it works on any server.
+  # Replace its points with your own spawn, shops, warps and arenas.
+  welcome:
+    name: "<#12a8ec>Welcome tour"
+    allow-skip: true
+    allow-replay: true
+    end-at: start
+    reward-once: true
+    finish-actions:
+      - "[console] give {player} bread 16"
+      - "[message] <#7ee08a>Thanks for watching! Here's something for the road."
+    points:
+      - at: "spawn, ~0, ~14, ~-18, 0, 30"
+        travel: 0s
+        stay: 5s
+        title: "<#12a8ec>Welcome!"
+        subtitle: "<#8ea7bd>Let us show you around"
+        text:
+          - "<#8ea7bd>This is the server spawn. You'll start here every time you join."
+        sound: "block.note_block.chime"
+      - at: "spawn, ~18, ~10, ~0, 90, 22"
+        travel: 4s
+        stay: 5s
+        title: "<#12a8ec>Shops"
+        subtitle: "<#8ea7bd>Buy and sell with /shop"
+        text:
+          - "<#8ea7bd>Sell what you mine and buy what you need."
+      - at: "spawn, ~0, ~10, ~18, 180, 22"
+        travel: 4s
+        stay: 5s
+        title: "<#12a8ec>Wild"
+        subtitle: "<#8ea7bd>/rtp to find your own land"
+        text:
+          - "<#8ea7bd>Build anywhere outside spawn. Claim it with a golden shovel."
+      - at: "spawn, ~-18, ~16, ~0, -90, 35"
+        travel: 4s
+        stay: 5s
+        title: "<#12a8ec>Have fun!"
+        subtitle: "<#8ea7bd>/help · /discord"
+        text:
+          - "<#8ea7bd>Questions? Ask in chat or join our Discord."
+        sound: "entity.player.levelup"
